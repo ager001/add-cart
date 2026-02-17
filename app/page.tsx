@@ -3,13 +3,8 @@
 import { Cart } from "@/components/Cart";
 import { useCart } from "./context/CartContext";
 import { CheckoutButton } from "@/components/CheckoutButton";
+import { products } from "@/app/data/Products";
 
-const products = [
-  { id: "1", name: "T-shirt", price: 25 },
-  { id: "2", name: "Jeans", price: 50 },
-  { id: "3", name: "Hat", price: 15 },
-];
-// Above is a static array of products and each product has a unique id, name and price
 
 
 
