@@ -79,3 +79,69 @@ export const useCart = () => {
 //Wraps children with CartContext.Provider so all nested components can access the cart.
 //Provides an object containing the cart array and all manipulation functions.
 //Any component inside this provider can now use `useCart()` to read or modify cart state.
+
+{/* 
+  A hook is just:
+
+A function that uses other React hooks (useState, useContext, etc.)
+
+React treats any function that starts with use as a hook by convention.
+
+But because it:
+
+Starts with use
+
+Calls useContext
+
+…it becomes a custom hook.
+
+export const useCart = () => {
+This creates a custom hook called useCart.
+
+Think of it like this:
+
+"Give me access to the cart system."
+
+const context = useContext(CartContext);
+This line is the key 🔑
+
+useContext(CartContext) means:
+
+"Go find the nearest <CartContext.Provider> above me in the component tree and give me its value."
+
+Remember in your CartProvider:
+
+<CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart }}>
+That value object is what useContext retrieves.
+
+So this line:
+
+const context = useContext(CartContext);
+Is basically saying:
+
+“Give me { cart, addToCart, removeFromCart, clearCart }”
+
+if (!context) throw new Error("useCart must be used within a CartProvider");
+This is a safety check.
+
+If you try to use useCart() in a component that is NOT wrapped in <CartProvider>, then:
+
+useContext(CartContext)
+will return undefined.
+
+So this line prevents silent bugs and throws a clear error instead.
+
+return context;
+This returns:
+
+{
+  cart,
+  addToCart,
+  removeFromCart,
+  clearCart
+}
+So when you use the hook in a component:
+
+const { cart, addToCart } = useCart();
+You are literally receiving that object.
+  */}
