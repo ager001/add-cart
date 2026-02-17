@@ -25,6 +25,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   // Declares a provider component that will wrap parts of the app that need cart access.
   // `children: ReactNode` allows any JSX elements or components to be nested inside.
   // This is the **central place to manage cart state** for the app.
+  //ReactNode is a TypeScript type that represents: Anything React can render.
+
+
 
   const [cart, setCart] = useState<CartItem[]>([]);
   //React state hook to store current cart items.
